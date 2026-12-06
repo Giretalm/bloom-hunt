@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Bloom Hunt AR Test</title>
+
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #status {
+            position: fixed;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            padding: 15px;
+            background: white;
+            color: black;
+            z-index: 9999;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="status">Checking AR libraries...</div>
+
+    <a-scene
+        embedded
+        vr-mode-ui="enabled: false"
+        arjs="sourceType: webcam; debugUIEnabled: false;">
+
+        <a-marker preset="hiro">
+
+            <a-box
+                position="0 0.5 0"
+                color="green">
+            </a-box>
+
+        </a-marker>
+
+        <a-entity camera></a-entity>
+
+    </a-scene>
+
+    <script>
+
+        const statusEl = document.getElementById("status");
+
+        if (!window.AFRAME) {
+
+            statusEl.textContent = "A-Frame failed to load.";
+
+        } else if (!AFRAME.systems["arjs"]) {
+
+            statusEl.textContent = "AR.js failed to load.";
+
+        } else {
+
+            statusEl.textContent =
+                "Both libraries loaded. Starting camera.";
+
+        }
+
+        window.addEventListener("camera-init", () => {
+            statusEl.textContent = "AR camera is working!";
+        });
+
+        window.addEventListener("camera-error", (event) => {
+            statusEl.textContent =
+                "Camera initialization failed.";
+        });
+
+        document.querySelector("a-marker")
+            .addEventListener("markerFound", () => {
+                statusEl.textContent = "Marker detected!";
+            });
+
+    </script>
+
+</body>
+</html>
