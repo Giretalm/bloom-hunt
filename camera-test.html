@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Camera Test</title>
+</head>
+<body>
+
+    <h1>Bloom Hunt Camera Test</h1>
+
+    <button id="cameraBtn">Open Camera</button>
+
+    <p id="message">Waiting for camera...</p>
+
+    <video id="camera" autoplay playsinline muted
+           style="width: 100%; max-width: 500px;">
+    </video>
+
+    <script>
+
+        const button = document.getElementById("cameraBtn");
+        const video = document.getElementById("camera");
+        const message = document.getElementById("message");
+
+        button.addEventListener("click", async function() {
+
+            try {
+
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: "environment"
+                    },
+                    audio: false
+                });
+
+                video.srcObject = stream;
+                await video.play();
+
+                message.textContent = "Camera is working!";
+
+            } catch (error) {
+
+                message.textContent =
+                    error.name + ": " + error.message;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
