@@ -1,53 +1,242 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
     <title>Bloom Hunt — AR</title>
-    <style>body{margin:0;font:16px Arial,sans-serif}
-    #controls
-    {position:fixed;z-index:1000;bottom:0;left:0;right:0;background:#fff;padding:16px;color:#263b29}
-    button{font:inherit;padding:12px;margin:4px;background:#405c3b;color:white;border:0;border-radius:8px}
-    button:disabled{opacity:.5}#status{margin:8px 0}</style>
+
+    <!-- A-Frame and AR.js libraries -->
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
     <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
-  </head>
-  <body>
-    <div id="controls">
-      <strong>Scan the discovery marker</strong>
-      <p id="status" role="status">Starting camera. Allow permission if prompted.</p>
-      <button id="collect" disabled>Collect Flower</button>
-      <button id="back">Back / Manual option</button>
-    </div>
-    <script>
-      const statusEl = document.getElementById('status');
-      const collectBtn = document.getElementById('collect');
-      const backBtn = document.getElementById('back');
 
-      // Initialize AR.js
-      let markerFound = false;
-
-      // Listen for marker detection
-      document.addEventListener('markerFound', () => {
-        markerFound = true;
-        statusEl.textContent = 'Marker detected! You can collect the flower.';
-        collectBtn.disabled = false;
-      });
-
-      document.addEventListener('markerLost', () => {
-        markerFound = false;
-        statusEl.textContent = 'Marker lost. Please scan the discovery marker.';
-        collectBtn.disabled = true;
-      });
-
-      collectBtn.addEventListener('click', () => {
-        if (markerFound) {
-          // Notify the main app that the flower has been collected
-          window.location.href = 'index.html?collected=true';
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
         }
-      });
 
-      backBtn.addEventListener('click', () => {
-        window.location.href = 'index.html';
-      });
-</script></body></html>
+        #controls {
+            position: fixed;
+            z-index: 1000;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 16px;
+            color: #263b29;
+        }
+
+        button {
+            font: inherit;
+            padding: 12px;
+            margin: 4px;
+            background: #405c3b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+        }
+
+        #status {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Camera controls -->
+    <div id="controls">
+
+        <strong>Scan the discovery marker</strong>
+
+        <p id="status" role="status">
+            Tap Enable Camera to begin.
+        </p>
+
+        <button id="enableCamera">
+            Enable Camera
+        </button>
+
+        <button id="collect" disabled>
+            Collect Flower
+        </button>
+
+        <button id="back">
+            Back / Manual option
+        </button>
+
+    </div>
+
+    <!-- AR scene will be added here -->
+    <div id="arContainer"></div>
+
+    <script>
+
+        // Get the buttons and status message
+        const statusEl = document.getElementById("status");
+        const enableBtn = document.getElementById("enableCamera");
+        const collectBtn = document.getElementById("collect");
+        const backBtn = document.getElementById("back");
+
+        // Get the selected clue and flower color
+        const params = new URLSearchParams(location.search);
+
+        const clue = Number(params.get("clue") || 0);
+        const color = params.get("color") || "#f4bd36";
+
+        let markerFound = false;
+
+        // Start the AR camera
+        enableBtn.addEventListener("click", function() {
+
+            if (!window.AFRAME ||
+                !AFRAME.components["arjs"]) {
+
+                statusEl.textContent =
+                    "AR libraries could not load. Check your connection.";
+
+                return;
+            }
+
+            enableBtn.disabled = true;
+
+            statusEl.textContent =
+                "Starting camera. Allow permission if prompted.";
+
+            // Create the AR scene
+            const scene = document.createElement("a-scene");
+
+            scene.setAttribute("embedded", "");
+            scene.setAttribute("vr-mode-ui", "enabled: false");
+
+            scene.setAttribute(
+                "arjs",
+                "sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;"
+            );
+
+            // Create the discovery marker
+            const marker = document.createElement("a-marker");
+
+            marker.setAttribute("type", "barcode");
+            marker.setAttribute("value", clue);
+            marker.setAttribute("emitevents", "true");
+
+            // Create the flower stem
+            const stem = document.createElement("a-cylinder");
+
+            stem.setAttribute("position", "0 0.4 0");
+            stem.setAttribute("radius", "0.04");
+            stem.setAttribute("height", "0.8");
+            stem.setAttribute("color", "#52854c");
+
+            marker.appendChild(stem);
+
+            // Create the flower center
+            const center = document.createElement("a-sphere");
+
+            center.setAttribute("position", "0 0.9 0");
+            center.setAttribute("radius", "0.15");
+            center.setAttribute("color", "#d99b30");
+
+            marker.appendChild(center);
+
+            // Create eight flower petals
+            for (let i = 0; i < 8; i++) {
+
+                const angle = i * Math.PI / 4;
+
+                const x = Math.cos(angle) * 0.25;
+                const y = 0.9 + Math.sin(angle) * 0.25;
+
+                const petal = document.createElement("a-sphere");
+
+                petal.setAttribute("position", `${x} ${y} 0`);
+                petal.setAttribute("radius", "0.16");
+                petal.setAttribute("color", color);
+
+                marker.appendChild(petal);
+            }
+
+            // Detect the correct marker
+            marker.addEventListener("markerFound", function() {
+
+                markerFound = true;
+
+                statusEl.textContent =
+                    "Flower discovered! You can collect it.";
+
+                collectBtn.disabled = false;
+            });
+
+            // Detect when the marker disappears
+            marker.addEventListener("markerLost", function() {
+
+                markerFound = false;
+
+                statusEl.textContent =
+                    "Marker lost. Point your camera at the marker.";
+
+                collectBtn.disabled = true;
+            });
+
+            scene.appendChild(marker);
+
+            // Add the camera
+            const camera = document.createElement("a-entity");
+
+            camera.setAttribute("camera", "");
+
+            scene.appendChild(camera);
+
+            // Display camera errors
+            window.addEventListener("camera-error", function() {
+
+                statusEl.textContent =
+                    "Unable to start camera. Check permissions or reload.";
+            });
+
+            // Display camera success
+            window.addEventListener("camera-init", function() {
+
+                statusEl.textContent =
+                    "Camera ready! Scan your discovery marker.";
+            });
+
+            // Add the completed scene to the page
+            document.getElementById("arContainer")
+                .appendChild(scene);
+
+        });
+
+        // Collect the discovered flower
+        collectBtn.addEventListener("click", function() {
+
+            if (markerFound) {
+
+                window.location.href =
+                    `index.html?found=${clue}`;
+            }
+
+        });
+
+        // Return to the selected clue
+        backBtn.addEventListener("click", function() {
+
+            window.location.href =
+                `index.html?back=${clue}`;
+
+        });
+
+    </script>
+
+</body>
+</html>
