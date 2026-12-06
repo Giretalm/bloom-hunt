@@ -136,7 +136,7 @@ function garden(i = null)
 function renderGarden()
 {
   $('gardenCount').textContent = `${state.spots.filter(x => x !== null).length} of 12 spots planted`;
-  $('plantMessage').textContent = pending === null ? 'Select a discovered flower from your clues to plant it.' : `Choose an empty spot for your ${data[pending][3]}.`;
+  $('plantMessage').textContent = pending === null ? 'Select a discovered treasure from your clues to add it to your garden.' : `Choose an empty spot for your ${data[pending][3]}.`;
   $('gardenGrid').replaceChildren();
   state.spots.forEach((v, i) => {
     const b = document.createElement('button');
@@ -153,7 +153,7 @@ if (v === null) {
     b.onclick = () => {
       if (pending === null || state.spots[i] !== null || state.spots.includes(pending)) return;
       state.spots[i] = pending; pending = null; save();
-      renderGarden(); $('plantMessage').textContent = 'Flower planted!';
+      renderGarden(); $('plantMessage').textContent = 'Treasure added to your garden!';
       if (state.spots.every(x => x !== null)) show('complete');
     }; $('gardenGrid').append(b);
   });
