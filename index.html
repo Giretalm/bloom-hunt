@@ -1,0 +1,71 @@
+<!doctype html><html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bloom Hunt</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <strong>Bloom Hunt</strong>
+      <button id="homeBtn">Home</button>
+      <button id="gardenBtn">My Garden</button>
+    </header>
+    <main>
+      <section id="welcome">
+        <h1>Bloom Hunt</h1>
+        <p>Explore nature and grow your own garden!</p>
+        <img src="images/flower_growth.png"
+        alt="Illustration of four stages of a flower blooming" 
+        class="welcomeImage">
+        <label for="garden">Choose your garden</label>
+        <select id="garden">
+          <option>Bok Tower Gardens</option>
+        </select>
+        <button id="startBtn">Start / Continue Hunt</button>
+        <p>Find landmarks, scan discovery markers and collect virtual flowers.</p>
+        <button id="resetBtn" class="secondary">Reset progress</button>
+      </section>
+      <section id="clues" hidden>
+        <h1>Your Clues</h1>
+        <p id="progress"></p>
+        <div id="clueList"></div>
+      </section>
+      <section id="detail" hidden>
+        <h1 id="clueTitle"></h1>
+        <p id="clueText"></p>
+        <button id="hintBtn" aria-expanded="false">Show Hint</button>
+        <p id="hintText" hidden></p>
+        <button id="findBtn">Find Flower — Open Camera</button>
+        <button id="manualBtn" class="secondary">Continue without camera</button>
+        <button class="secondary" data-back>Back to Clues</button>
+      </section>
+      <section id="reveal" hidden>
+        <h1>Flower discovered!</h1>
+        <div id="flower" aria-hidden="true"></div>
+        <h2 id="flowerName"></h2>
+        <div class="fact">
+          <h3>Did you know?</h3>
+          <p id="fact"></p>
+        </div>
+        <button id="plantBtn">Plant Flower</button>
+        <button data-back class="secondary">Back to Clues</button>
+      </section>
+      <section id="gardenScreen" hidden>
+        <h1>My Garden</h1>
+        <p id="gardenCount"></p>
+        <p id="plantMessage" role="status"></p>
+        <div id="gardenGrid"></div>
+        <button data-back>Back to Clues</button>
+      </section>
+<section id="complete" hidden>
+  <h1>Congratulations!</h1>
+  <p>You collected and planted all 12 flowers!</p>
+  <button id="viewGarden">View My Garden</button>
+  <button data-back>Review Clues</button>
+</section>
+</main>
+<footer>Bloom Hunt</footer>
+</body>
+</html>

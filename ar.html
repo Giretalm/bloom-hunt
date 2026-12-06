@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bloom Hunt — AR</title>
+    <style>body{margin:0;font:16px Arial,sans-serif}
+    #controls
+    {position:fixed;z-index:1000;bottom:0;left:0;right:0;background:#fff;padding:16px;color:#263b29}
+    button{font:inherit;padding:12px;margin:4px;background:#405c3b;color:white;border:0;border-radius:8px}
+    button:disabled{opacity:.5}#status{margin:8px 0}</style>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+  </head>
+  <body>
+    <div id="controls">
+      <strong>Scan the discovery marker</strong>
+      <p id="status" role="status">Starting camera. Allow permission if prompted.</p>
+      <button id="collect" disabled>Collect Flower</button>
+      <button id="back">Back / Manual option</button>
+    </div>
+    <script>
+      const statusEl = document.getElementById('status');
+      const collectBtn = document.getElementById('collect');
+      const backBtn = document.getElementById('back');
+
+      // Initialize AR.js
+      let markerFound = false;
+
+      // Listen for marker detection
+      document.addEventListener('markerFound', () => {
+        markerFound = true;
+        statusEl.textContent = 'Marker detected! You can collect the flower.';
+        collectBtn.disabled = false;
+      });
+
+      document.addEventListener('markerLost', () => {
+        markerFound = false;
+        statusEl.textContent = 'Marker lost. Please scan the discovery marker.';
+        collectBtn.disabled = true;
+      });
+
+      collectBtn.addEventListener('click', () => {
+        if (markerFound) {
+          // Notify the main app that the flower has been collected
+          window.location.href = 'index.html?collected=true';
+        }
+      });
+
+      backBtn.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+</script></body></html>
