@@ -125,7 +125,7 @@ function reveal(i)
   $('flower').innerHTML = `<img src="${d[4]}" alt="${d[3]}" class="flowerImage">`;
   $('flowerName').textContent = d[3];
   $('fact').textContent = d[5];
-  $('plantBtn').textContent = state.spots.includes(i) ? 'View My Garden' : 'Plant Flower';
+  $('plantBtn').textContent = state.spots.includes(i) ? 'View My Garden' : 'Add to My Garden';
   show('reveal');
 }
 function garden(i = null)
