@@ -24,7 +24,7 @@
           <option>Bok Tower Gardens</option>
         </select>
         <button id="startBtn">Start / Continue Hunt</button>
-        <p>Find landmarks, scan discovery markers and collect virtual flowers.</p>
+        <p>Find landmarks, scan discovery markers and collect virtual rewards.</p>
         <button id="resetBtn" class="secondary">Reset progress</button>
       </section>
       <section id="clues" hidden>
@@ -37,19 +37,19 @@
         <p id="clueText"></p>
         <button id="hintBtn" aria-expanded="false">Show Hint</button>
         <p id="hintText" hidden></p>
-        <button id="findBtn">Find Flower — Open Camera</button>
+        <button id="findBtn">Find Treasure — Open Camera</button>
         <button id="manualBtn" class="secondary">Continue without camera</button>
         <button class="secondary" data-back>Back to Clues</button>
       </section>
       <section id="reveal" hidden>
-        <h1>Flower discovered!</h1>
+        <h1>Treasure discovered!</h1>
         <div id="flower" aria-hidden="true"></div>
         <h2 id="flowerName"></h2>
         <div class="fact">
           <h3>Did you know?</h3>
           <p id="fact"></p>
         </div>
-        <button id="plantBtn">Plant Flower</button>
+        <button id="plantBtn">Add to My Garden</button>
         <button data-back class="secondary">Back to Clues</button>
       </section>
       <section id="gardenScreen" hidden>
@@ -61,7 +61,7 @@
       </section>
 <section id="complete" hidden>
   <h1>Congratulations!</h1>
-  <p>You collected and planted all 12 flowers!</p>
+  <p>You collected all 12 treasures!</p>
   <button id="viewGarden">View My Garden</button>
   <button data-back>Review Clues</button>
 </section>
