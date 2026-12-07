@@ -75,10 +75,14 @@
     <a-scene
         embedded
         vr-mode-ui="enabled: false"
-        arjs="sourceType: webcam; debugUIEnabled: false;">
+        arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
 
         <!-- Discovery Marker -->
-        <a-marker id="marker" preset="hiro">
+        <a-marker
+          id="marker"
+          type="barcode"
+          value="0"
+          emitevents="true">
 
             <!-- Flower Stem -->
             <a-cylinder
@@ -130,6 +134,7 @@
         const collectBtn = document.getElementById("collect");
         const backBtn = document.getElementById("back");
         const marker = document.getElementById("marker");
+        marker.setAttribute("value", clue);
         const petals = document.getElementById("petals");
 
         let markerFound = false;

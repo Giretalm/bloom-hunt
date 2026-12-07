@@ -109,7 +109,9 @@ function list()
 }
 function openClue(i)
 {
-  active = i; if (state.found.includes(i))
+  active = i;
+  $('findBtn').hidden = i >= 3;
+  if (state.found.includes(i))
   { reveal(i); return; } $('clueTitle').textContent = data[i][0];
   $('clueText').textContent = data[i][1];
   $('hintText').textContent = data[i][2];
